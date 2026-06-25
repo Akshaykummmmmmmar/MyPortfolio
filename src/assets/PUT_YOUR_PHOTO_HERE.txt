@@ -1,0 +1,11 @@
+Put your profile photo here as either:
+
+  profile.jpg
+  or
+  profile.png
+
+Then update the `photo` path in `client/src/content.js` if you used a .png file
+(it currently points to `/src/assets/profile.jpg`).
+
+Recommended: a square image, at least 300x300px, cropped to your face/shoulders.
+If no photo is present, the site automatically shows a fallback avatar with your initials.
