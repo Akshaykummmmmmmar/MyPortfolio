@@ -1,10 +1,4 @@
-const sections = [
-  { id: 'hero', label: 'profile.tsx' },
-  { id: 'stack', label: 'package.json' },
-  { id: 'work', label: 'projects.tsx' },
-  { id: 'experience', label: 'experience.log' },
-  { id: 'contact', label: 'contact.sh' },
-];
+import { sections } from '../sections.js';
 
 export default function EditorBar({ activeSection }) {
   return (
@@ -24,5 +18,3 @@ export default function EditorBar({ activeSection }) {
     </div>
   );
 }
-
-export { sections };

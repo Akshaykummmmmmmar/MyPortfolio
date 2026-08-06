@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { profile } from '../content.js';
+import Reveal from './Reveal.jsx';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState('idle');
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -18,11 +20,15 @@ export default function Contact() {
       `${form.message}\n\n— ${form.name} (${form.email})`
     );
 
+    setStatus('sending');
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+
+    // Some mail clients fail silently; give the visitor a way to retry.
+    setTimeout(() => setStatus('sent'), 1500);
   }
 
   return (
-    <section id="contact">
+    <Reveal as="section" id="contact">
       <div className="section-head">
         <h2>Contact</h2>
       </div>
@@ -69,11 +75,13 @@ export default function Contact() {
             />
           </div>
 
-          <button type="submit" className="btn btn-primary">
-            Send Message →
+          <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
+            {status === 'sending' ? 'Opening email app…' : 'Send Message →'}
           </button>
-          <p className="form-status">
-            This opens your email app with the message pre-filled, addressed to {profile.email}.
+          <p className="form-status" aria-live="polite">
+            {status === 'sent'
+              ? 'Your email app should open with the message pre-filled. If it did not, check your default email client and try again.'
+              : `This opens your email app with the message pre-filled, addressed to ${profile.email}.`}
           </p>
         </form>
 
@@ -87,6 +95,6 @@ export default function Contact() {
           </a>
         </div>
       </div>
-    </section>
+    </Reveal>
   );
 }

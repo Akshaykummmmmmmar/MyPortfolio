@@ -1,20 +1,11 @@
-import { useEffect, useState } from 'react';
+import useScrollSpy from '../hooks/useScrollSpy.js';
 
 const LINE_COUNT = 44;
 const LINE_HEIGHT = 40;
 
 export default function Gutter() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    function onScroll() {
-      const idx = Math.floor(window.scrollY / LINE_HEIGHT) % LINE_COUNT;
-      setActiveIndex(idx);
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const { scrollY } = useScrollSpy();
+  const activeIndex = Math.floor(scrollY / LINE_HEIGHT) % LINE_COUNT;
 
   return (
     <div className="gutter">

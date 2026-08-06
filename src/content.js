@@ -6,9 +6,9 @@
 export const profile = {
   name: 'MB Akshay Kumar',
   role: 'MERN Stack Developer',
-  // Put your photo at client/src/assets/profile.jpg (or .png) and it will show up automatically.
-  // If no photo is added, a placeholder initials avatar is shown instead.
-  photo: '/src/assets/profile.jpg',
+  // Put your photo at public/profile.jpg (or .png) and it will show up automatically.
+  // If the file is missing, a placeholder initials avatar is shown instead.
+  photo: '/profile.jpg',
   summary:
     'I build full-stack web applications end to end — MongoDB, Express, React, Node.js — from data models and APIs to interfaces people actually enjoy using. Comfortable owning a feature from a blank repo through to production.',
   email: 'mbakshaykumar@gmail.com',

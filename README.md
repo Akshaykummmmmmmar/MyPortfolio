@@ -6,9 +6,10 @@ client with a pre-filled message (no server required).
 
 ```
 portfolio/
+├── public/
+│   └── profile.jpg          ← put your photo here
 ├── src/
-│   ├── content.js          ← edit your info here
-│   ├── assets/profile.jpg  ← put your photo here
+│   ├── content.js           ← edit your info here
 │   ├── components/
 │   └── index.css
 └── index.html
@@ -19,11 +20,13 @@ portfolio/
 Drop a square image into:
 
 ```
-src/assets/profile.jpg
+public/profile.jpg
 ```
 
 (or `profile.png` — if you use png, update the path in `src/content.js`).
 If you skip this step, a fallback avatar with your initials is shown automatically.
+Files in `public/` are served at the site root, so the photo works in both dev and
+the production build.
 
 ## 2. Edit your content
 
@@ -51,6 +54,12 @@ npm run build
 ```
 
 This creates a `dist/` folder with the final static site — that's what you deploy.
+
+Before building, you can run the linter:
+
+```bash
+npm run lint
+```
 
 ## 5. Deploy
 

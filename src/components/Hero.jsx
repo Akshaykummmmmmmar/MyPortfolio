@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { profile } from '../content.js';
+import Reveal from './Reveal.jsx';
 
 function Avatar() {
   const [imgFailed, setImgFailed] = useState(false);
@@ -43,19 +44,26 @@ export default function Hero() {
       return;
     }
 
+    const text = profile.name;
+    el.textContent = '';
+    const textNode = document.createTextNode('');
+    const cursor = document.createElement('span');
+    cursor.className = 'typed-cursor';
+    el.appendChild(textNode);
+    el.appendChild(cursor);
+
     let i = 0;
-    el.innerHTML = '<span class="typed-cursor"></span>';
     const interval = setInterval(() => {
       i++;
-      el.innerHTML = profile.name.slice(0, i) + '<span class="typed-cursor"></span>';
-      if (i >= profile.name.length) clearInterval(interval);
+      textNode.textContent = text.slice(0, i);
+      if (i >= text.length) clearInterval(interval);
     }, 55);
 
     return () => clearInterval(interval);
   }, [reduceMotion]);
 
   return (
-    <section id="hero">
+    <Reveal as="section" id="hero">
       <div className="hero-top">
         <div className="hero-text">
           <div className="tag-line">
@@ -91,6 +99,6 @@ export default function Hero() {
           </div>
         ))}
       </div>
-    </section>
+    </Reveal>
   );
 }
