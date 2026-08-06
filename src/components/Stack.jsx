@@ -1,8 +1,9 @@
 import { stack } from '../content.js';
+import Reveal from './Reveal.jsx';
 
 export default function Stack() {
   return (
-    <section id="stack">
+    <Reveal as="section" id="stack">
       <div className="section-head">
         <h2>Dependencies</h2>
         <p>The stack I reach for most, by category.</p>
@@ -31,6 +32,6 @@ export default function Stack() {
           </div>
         </div>
       </div>
-    </section>
+    </Reveal>
   );
 }

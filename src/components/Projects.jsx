@@ -1,15 +1,16 @@
 import { projects } from '../content.js';
+import Reveal from './Reveal.jsx';
 
 export default function Projects() {
   return (
-    <section id="work">
+    <Reveal as="section" id="work">
       <div className="section-head">
         <h2>Projects</h2>
         <p>A few projects that show how I think about structure, performance, and UX.</p>
       </div>
 
-      {projects.map((p) => (
-        <div className="project-card" key={p.title}>
+      {projects.map((p, i) => (
+        <Reveal className="project-card" key={p.title} delay={i * 120}>
           <div className="project-top">
             <div className="project-title">{p.title}</div>
             <div className="project-period">{p.period}</div>
@@ -30,8 +31,8 @@ export default function Projects() {
               → source code
             </a>
           </div>
-        </div>
+        </Reveal>
       ))}
-    </section>
+    </Reveal>
   );
 }
